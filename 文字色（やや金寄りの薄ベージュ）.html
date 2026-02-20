@@ -1,0 +1,43 @@
+// 文字色（やや金寄りの薄ベージュ）
+ctx.fillStyle = "rgba(240, 232, 210, 0.92)";
+
+const x = 1150;
+const w = 750;
+let y = 420;
+
+// 件名
+ctx.font = "48px serif";
+ctx.fillText(`【件名】${title}`, x, y);
+y += 70;
+
+// 観測者等
+ctx.font = "30px serif";
+ctx.fillText(`【観測者】${name}`, x, y); y += 45;
+ctx.fillText(`【観測地】${location}`, x, y); y += 45;
+ctx.fillText(`【発生時刻】${time}`, x, y); y += 80;
+
+// 確認結果
+ctx.font = "36px serif";
+ctx.fillText("■確認結果", x, y);
+y += 55;
+
+ctx.font = "28px serif";
+ctx.fillText(`異常の有無：${abnormal}`, x, y); y += 40;
+ctx.fillText(`危険度：${danger}`, x, y); y += 40;
+y = drawTextBlock(x, y, w, `対処：${action}`, 28, 6, 3);
+
+// 観測記録
+y += 70;
+ctx.font = "36px serif";
+ctx.fillText("■観測記録", x, y);
+y += 55;
+
+y = drawTextBlock(x, y, w, record, 28, 8, 10);
+
+// 所見
+y += 70;
+ctx.font = "36px serif";
+ctx.fillText("■所見", x, y);
+y += 55;
+
+drawTextBlock(x, y, w, opinion, 28, 8, 8);
